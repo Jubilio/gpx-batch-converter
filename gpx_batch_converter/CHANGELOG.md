@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 — 2026-12-03
+
+- Made the main dialog resizable and kept Convert visible on smaller screens.
+
 ## 1.3.0 — 2026-09-28
 
 - Added numeric latitude/longitude attributes to all GPX point layers.

@@ -12,7 +12,7 @@
   <img alt="QGIS" src="https://img.shields.io/badge/QGIS-3.28%20to%204.x-589632?logo=qgis&logoColor=white">
   <img alt="Python" src="https://img.shields.io/badge/Python-PyQGIS-3776AB?logo=python&logoColor=white">
   <img alt="License" src="https://img.shields.io/badge/License-MIT-blue.svg">
-  <img alt="Version" src="https://img.shields.io/badge/Version-1.3.0-orange.svg">
+  <img alt="Version" src="https://img.shields.io/badge/Version-1.3.1-orange.svg">
 </p>
 
 ## Overview

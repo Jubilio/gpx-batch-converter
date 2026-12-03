@@ -2,7 +2,6 @@ from pathlib import Path
 import csv
 import re
 
-from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import (
     QAbstractItemView,
@@ -19,6 +18,7 @@ from qgis.PyQt.QtWidgets import (
     QMessageBox,
     QProgressBar,
     QPushButton,
+    QScrollArea,
     QTabWidget,
     QTableWidget,
     QTableWidgetItem,
@@ -155,8 +155,8 @@ class GpxBatchConverterDialog(QDialog):
         self.setWindowIcon(
             QIcon(str(Path(__file__).resolve().parent / "icon.png"))
         )
-        self.setMinimumWidth(840)
-        self.resize(980, 760)
+        self.setMinimumWidth(650)
+        self.resize(820, 450)
 
         self.input_selector = FolderSelector(
             "Select the folder containing GPX files"
@@ -330,7 +330,11 @@ class GpxBatchConverterDialog(QDialog):
         return tab
 
     def _build_layout(self):
-        main_layout = QVBoxLayout(self)
+        outer_layout = QVBoxLayout(self)
+        scroll_area = QScrollArea()
+        scroll_area.setWidgetResizable(True)
+        content = QWidget()
+        main_layout = QVBoxLayout(content)
 
         intro = QLabel(
             "Batch-convert GPX sublayers in the background. "
@@ -380,12 +384,15 @@ class GpxBatchConverterDialog(QDialog):
         main_layout.addWidget(self.status_label)
         main_layout.addWidget(self.tabs, 1)
 
+        scroll_area.setWidget(content)
+        outer_layout.addWidget(scroll_area, 1)
+
         button_layout = QHBoxLayout()
         button_layout.addStretch()
         button_layout.addWidget(self.convert_button)
         button_layout.addWidget(self.cancel_button)
         button_layout.addWidget(self.close_button)
-        main_layout.addLayout(button_layout)
+        outer_layout.addLayout(button_layout)
 
     def update_format_note(self):
         output_format = self.format_combo.currentText()
